@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800&display=swap" rel="stylesheet">
+<head>
+    <meta charset="UTF-8">
+    <title>Gallery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          font-family: 'Arial', sans-serif; 
+        }
+        html {
+          scroll-behavior: smooth;
+        }
+
+        body {
+          background-color: rgb(26, 17, 60);
+        }
+
+        footer{
+          color:#f5c8e9;
+        }
+
+        .navbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 15px 8%;
+          background-color: transparent;
+          position: fixed;
+          opacity: 1 !important;
+          visibility: visible !important;
+          transform: translateY(0) !important;
+          z-index: 9999 !important;
+          top: 0 !important;
+          width: 100%;
+          height: 40px;
+        }
+
+        .logo {
+          display: flex;
+          align-items: center;
+          color: white;
+          font-weight: bold;
+          font-size: 24px;
+        }
+
+        .logo img {
+          width: 130px;
+          margin-right: 80px;
+        }
+
+        .nav-links {
+          list-style: none;
+          display: flex;
+          gap: 30px;
+          align-items: center;
+          background: rgba(255, 255, 255, 0.1); 
+          backdrop-filter: blur(10px);          
+          -webkit-backdrop-filter: blur(10px);   
+          padding: 10px 30px;
+          border-radius: 50px;                  
+          border: 1px solid rgba(255, 255, 255, 0.1); 
+        }
+
+       .nav-links li a.active {
+          background: rgba(255, 255, 255, 0.2);
+          padding: 5px 15px;
+          border-radius: 20px;
+          color: white;
+        }
+
+        .nav-links li a {
+          text-decoration: none;
+          color: #cccccc; 
+          font-size: 15px;
+          transition: 0.3s;
+        }
+
+        .nav-links li a:hover, 
+        .nav-links li a.active {
+          color: white; 
+        }
+        .container-flex {
+            display: flex;
+            width: 100%;
+            gap: 10px;
+        }
+        .rc-container{
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 60px;
+          max-width: 1100px;
+          margin: auto;
+          padding: 50px 20px;
+        }
+        .image-wrapper{
+          position: left;
+          width: 100%;
+          height: 300px;
+          border-radius: 10px;
+          box-shadow: 0 0 50px rgba(66, 133, 244, 0.3);
+        }
+        .image-wrapper img{
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          border-radius: 10px;
+          display: block;
+        }
+        .text-content{
+          flex: 1;
+        }
+        .text-content h1{
+          font-size: 48px;
+          font-weight: 800;
+          margin-bottom: 20px;
+          color: #f5c8e9;
+        }
+        .text-content p{
+          font-size: 16px;
+          line-height: 1.6;
+          color: #f5c8e9;
+          margin-bottom: 20px;
+        }
+        .rc-body{
+          background-color: rgb(14, 14, 37);
+          background-size: cover;
+          min-height: 100vh;
+        }
+        .game-container{
+          display: flex;
+          align-items: center;
+          gap: 60px;
+          max-width: 1000px;
+          padding: 20px;
+        }
+        .game-body{
+          background-color: rgb(14, 14, 37);
+          min-height: 100vh;
+        }
+        .image-stack {
+          display: flex;
+          flex-direction: column; /* Gambar berjejer ke bawah */
+          gap: 30px; /* Jarak antara gambar atas dan bawah */
+          flex: 0 0 350px; /* Menentukan lebar tetap untuk kotak foto */
+        }
+        .image-stack .image-wrapper {
+            height: 200px;
+        }
+        
+        .web-container{
+          display: flex;
+          align-items: center;
+          gap: 60px;
+          max-width: 1000px;
+          padding: 20px;
+        }
+        .web-body{
+          background-color: rgb(14, 14, 37);
+          background-size: cover;
+          min-height: 100vh;
+        }
+        .web-visual {
+    display: flex;
+    position: left;
+    flex-direction: column;
+    align-items: center;
+    flex: 1.5; /* Gambar landscape dapet ruang lebih lebar */
+}
+
+.web-slider {
+    width: 80%;
+    aspect-ratio: 16 / 9; /* Memastikan tetap bentuk landscape */
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.web-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: 0.5s;
+}
+
+.web-img.active {
+    opacity: 1;
+}
+
+/* Sisi Kanan: Teks */
+.web-info {
+    flex: 1;
+    color: #f5c8e9;
+}
+
+.web-text {
+    display: none; /* Sembunyikan semua teks dulu */
+}
+
+.web-text.active {
+    display: block; /* Tampilkan hanya yang aktif */
+}
+
+/* Tombol & Dots Navigasi */
+.web-nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.web-btn {
+    cursor: pointer;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.web-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.w-dot {
+    width: 10px;
+    height: 10px;
+    background: #444;
+    border-radius: 50%;
+}
+
+.w-dot.active {
+    background: #ff80ab; /* Warna pink dots kamu */
+    box-shadow: 0 0 10px #ff80ab;
+}
+        .card-content{
+          color: white;
+          text-align: center;
+        }
+        .carousel-container {
+          max-width: 100%; 
+          height: 40%;
+          width: auto; /* Lebar satu box post */
+          position: relative;
+          overflow: hidden; /* Sembunyikan gambar yang belum tampil */
+          border-radius: 8px;
+        }
+
+        .slider-container {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* Tinggi pas satu layar */
+    overflow: hidden;
+}
+
+.slider-wrapper {
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.slide img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+.slide.active {
+    opacity: 1;
+}
+
+.slide-content {
+    text-align: center;
+    color: white;
+}
+
+/* Styling Panah */
+.prev-btn, .next-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    padding: 20px;
+    cursor: pointer;
+    font-size: 24px;
+    border-radius: 50%;
+    transition: 0.3s;
+    z-index: 10;
+}
+
+.prev-btn { left: 30px; display: none; } /* Default sembunyi di awal */
+.next-btn { right: 30px; }
+
+.prev-btn:hover, .next-btn:hover { background: rgba(255, 255, 255, 0.5); }
+
+/* Bulatan (Dots) */
+.dots-container {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.dot.active { background: white; width: 30px; border-radius: 10px; } /* Efek lonjong saat aktif */
+.about-container{
+          display: flex;
+          align-items: center;
+          gap: 60px;
+          max-width: 1100px;
+          padding: 50px 20px;
+        }
+        .image-wrapper{
+          position: right;
+          width: 350px;
+          height: 350px;
+          border-radius: 20px;
+          box-shadow: 0 0 50px rgba(66, 133, 244, 0.3);
+        }
+        .image-wrapper2 img{
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          border-radius: 20px;
+          display: block;
+        }
+        .text-content{
+          flex: 1;
+          text-align: left;
+        }
+        .text-content2{
+          flex: 1;
+          text-align: left;
+        }
+        .text-content2 h6{
+          font-size: 40px;
+          font-weight: 800;
+          margin-bottom: 40px;
+          color: #f5c8e9;
+          white-space: nowrap
+        } 
+        .text-content h1{
+          font-size: 40px;
+          font-weight: 800;
+          margin-bottom: 20px;
+          color: #f5c8e9;
+        }
+        .text-content h3{
+          font-size: 30px;
+          font-weight: 800;
+          margin-bottom: 20px;
+          color: #f6dd53;
+        }
+        .text-content h2{
+          font-size: 30px;
+          font-weight: 800;
+          margin-bottom: 20px;
+          color: #b59b05;
+        }
+        .text-content2 h4{
+          font-size: 30px;
+          font-weight: 800;
+          margin-bottom: 20px;
+          margin-top: 40px;
+          color: #59aff1;
+        }
+        .text-content2 h5{
+          font-size: 30px;
+          font-weight: 800;
+          margin-bottom: 20px;
+          margin-top: 40px;
+          color: #3c8daa;
+        }
+        .text-content2 h2{
+          font-size: 30px;
+          font-weight: 800;
+          margin-bottom: 20px;
+          margin-top: 40px;
+          color: #3d9da0;
+        }
+        .text-content p{
+          font-size: 16px;
+          line-height: 1.6;
+          color: #f5c8e9;
+          margin-bottom: 20px;
+        }
+        .text-content2 p{
+          font-size: 16px;
+          line-height: 1.6;
+          color: #f5c8e9;
+          margin-bottom: 20px;
+        }
+        .about-body{
+          background-color: rgb(14, 14, 37);
+          background-size: cover;
+          min-height: 100vh;
+        }
+.text-slide {
+  display: none; /* Sembunyikan semua teks */
+}
+
+.text-slide.active {
+  display: block !important;/* Hanya munculkan yang aktif */
+  animation: fadeIn 0.5s ease;
+}
+
+/* --- Area Foto --- */
+.project-visual {
+  width: 400px; /* Ukuran tetap agar tidak goyang */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.project-visualrc {
+  width: 400px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.image-slider {
+  width: 400px;
+  height: 400px;
+  position: relative;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(66, 133, 244, 0.3); /* Glow biru kamu */
+}
+
+.img-slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.img-slide.active {
+  opacity: 1;
+}
+
+/* --- Navigasi Kecil --- */
+.mini-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.mini-btn {
+  cursor: pointer;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    pointer-events: auto !important;
+}
+
+.mini-btn:hover { opacity: 1; }
+
+.mini-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.m-dot {
+  width: 8px;
+  height: 8px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+}
+
+.m-dot.active {
+  background: #f796cd; /* Warna glow biru */
+  box-shadow: 0 0 10px #4285f4;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+/* Styling Tombol */
+.action-buttons {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.btn-popup {
+    padding: 8px 15px;
+    background: #ffb4df;
+    color: rgb(38, 33, 85);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-popup:hover { background: #357ae8; }
+
+/* Overlay (Layar Gelap) */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none; /* Sembunyi dulu */
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Kartu Pop-up */
+.modal-card {
+    background: #36387e;
+    width: 90%;
+    max-width: 700px;
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 5px;
+    position: relative;
+    padding: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(66, 133, 244, 0.5);
+    animation: zoomIn 0.3s ease;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 28px;
+    color: #fff;
+    cursor: pointer;
+}
+
+.modal-header {
+    font-size: 20px;
+    font-weight: bold;
+    color: #fba3e8;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+.modal-body {
+  padding: 20px;
+  overflow-y: scroll;
+  flex-grow: 1;
+  color: white;
+}
+.modal-body img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+    </style>
+</head>
+<body>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-info fixed-top">
+          <div class="logo">
+            <img src="LoGo.png" alt="Logo">
+          </div>
+          
+          <div class="container">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            </div>
+
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="nav-links ms-auto">
+             <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+             <li class="nav-item"><a class="nav-link" href="#aboutme">About Me</a></li>
+             <li class="nav-item"><a class="nav-link" href="#game">Game</a></li>
+             <li class="nav-item"><a class="nav-link" href="#rc">Remote Car</a></li>
+            <li class="nav-item"><a class="nav-link" href="#web">Website</a></li>
+            </ul>
+          </div>
+        </nav>
+    <section id="home">
+        <div class="slider-container">
+  <div class="slider-wrapper">
+        <div class="slide active">
+          <img src="home1.png" alt="foto 1" class="slide-img">
+            <div class="slide-content">
+            </div>
+        </div>
+        <div class="slide">
+          <img src="home2.png" alt="foto 2" class="slide-img">
+            <div class="slide-content">
+            </div>
+        </div>
+        <div class="slide">
+          <img src="home3.png" alt="foto 3" class="slide-img">
+            <div class="slide-content">
+            </div>
+        </div>
+    </div>
+
+    <button class="prev-btn" id="prevBtn">&#10094;</button>
+    <button class="next-btn" id="nextBtn">&#10095;</button>
+
+    <div class="dots-container">
+        <span class="dot active" onclick="currentSlide(0)"></span>
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+    </div>
+</div>
+    </section>
+
+    <section id="aboutme" class="about-section">
+       <div class="about-body">
+      <div class="about-container">
+
+        <div class="text-content">
+          <div class="text-slide active">
+          <h1>୨୧ About Me ୨୧</h1> 
+          <p>Hallo! Perkenalkan nama saya Amira Nayla Hafisa, bisa dipanggil Amira. Saya dari kelas 9F. Saya memiliki minat dalam belajar bahasa asing, membuat game, dan mewarnai. Selama belajar ICT, saya mendapatkan banyak sekali pengalaman baru dan pelajaran yang bermanfaat. Mulai dari belajar membuat game, lalu mobil remot, sampai membuat website sendiri. Melalui pembelajaran ICT, saya belajar mengasah kreativitas dan membangun kepercayaan diri untuk terus berkarya di dunia digital.</p>
+        </div>
+        <div class="text-slide">
+          <h1>୨୧ About Me ୨୧</h1>
+          <p>Hallo! Perkenalkan nama saya 'Aisyah Mufidatul Yusra, bisa dipanggil 'Aisyah. Saya dari kelas 9F. Saya memiliki minat dalam membuat game, meng-coding, dan memasak. Saya mendapat banyak sekali pengalaman baru saat belajar ICT di SMP Abbs Surakarta, diantaranya ada membuat game menggunakan constuct 3, membuat mobil remot sendiri, dan membuat website. Tiga tahun belajar ICT sangat membuka wawasan. Saya belajar bahwa teknologi bukan hanya soal teori, tapi tentang bagaimana kreativitas dan logika bisa menghasilkan karya nyata.</p>
+        </div>
+        <div class="text-slide">
+          <h1>୨୧ About Me ୨୧</h1>
+          <p>Hallo! Perkenalkan nama saya Zivana Aurora Bintang Maharani, bisa dipanggil Zivana. Saya dari kelas 9F. Saya memiliki minat dalam membuat game di construct dan coding. Selama belajar ICT, saya mencoba beberapa hal yang seru, seperti membuat mobil remot, membuat game sederhana, dan belajar web desain. Dari pengalaman itu, saya jadi lebih paham cara menggabungkan teknologi dengan kreativitas. Awalnya mikir bakal ngebosenin, eh ternyata seru bisa belajar teknologi. Walaupun kadang bikin pusing pas ada yang error. Selama  belajar ICT, saya mendapatkan banyak pengalaman dan pengetahuan baru yang bermanfaat, serta belajar untuk lebih kreatif, kritis, dan berkembang dalam menghadapi tantangan teknologi ke depan.</p>
+        </div>
+        </div>
+
+        <div class="image-wrapper2">
+          <div class="project-visual">
+            <div class="image-slider">
+          <img class="img-slide active" src="myfoto.jpeg" alt="foto i">
+          <img class="img-slide" src="fotoai.jpg" alt="foto f">
+          <img class="img-slide" src="fotoziva.png" alt="foto a">
+        </div>
+        </div>
+
+        <div class="mini-nav">
+        <button class="mini-btn" id="prevRC">&#10094;</button>
+        <div class="mini-dots">
+          <span class="m-dot active"></span>
+          <span class="m-dot"></span>
+          <span class="m-dot"></span>
+        </div>
+        <button class="mini-btn" id="nextRC">&#10095;</button>
+      </div>
+    </div>
+      </div>
+      </div>
+
+      </div>
+      </div>
+    </section>
+
+    <section id="game" class="game-section">
+      <div class="game-body">
+      <div class="game-container">
+
+        <div class="image-stack">
+        <div class="image-wrapper">
+          <img src="game1.webp" alt="game pic">
+        </div>
+        <div class="image-wrapper">
+          <img src="game2.webp" alt="gam pic">
+        </div>
+        </div>
+
+        <div class="text-content">
+          <h1>୨୧ Game Project ୨୧</h1>
+          <h3>Bee Maze</h3>
+          <p>Bee Maze adalah game labirin interaktif yang melatih ketangkasan. Tujuan utama game ini adalah pemain harus menggerakkan lebah dan mengumpulkan seluruh madu di dalam labirin untuk mencapai kemenangan. Tantangannya terletak pada laba-laba yang bergerak di beberapa area labirin, kontak dengan laba-laba berarti kekalahan. Untuk kontrol navigasi, pemain dapat menggunakan virtual joystick pada hp atau tombol navigasi panah pada keyboard laptop. Game ini dibuat dengan menggunakan Construct 3.</p>
+          <p>Link Publish Game:<a href="https://maze-steel.vercel.app/" target="_blank">https://maze-steel.vercel.app/</a></p>
+          <p>Link Publish ICT Show Game:<a href="https://ict-show-spaceshooter-19ab.vercel.app/" target="_blank">https://ict-show-spaceshooter-19ab.vercel.app/</a></p>
+        </div>
+      </div>
+      </div>
+    </section>
+    
+    <section id="rc" class="rc-section">
+      <div class="rc-body">
+      <div class="rc-container">
+        <div class="text-content">
+          <h1>୨୧ RC Car Project ୨୧</h1>
+          <h2>Black Hornet RC</h2>
+          <p>Sistem kerja mobil ini dimulai saat baterai memberikan daya ke seluruh komponen elektronik. Pengendalian dilakukan secara nirkabel melalui modul Bluetooth HC-05 yang terhubung antara mobil dan perangkat kontrol. Ketika tombol pada remot ditekan, sinyal dikirim ke Arduino untuk diproses dan menggerakkan roda melalui motor driver. Seluruh pergerakan mobil dikendalikan menggunakan aplikasi remot kontrol khusus yang dibuat melalui platform MIT App Inventor.</p>
+        </div>
+        <div class="project-visualrc">
+        <div class="image-wrapper">
+          <img src="rccar.jpeg" alt="foto rc">
+        </div>
+
+        <div class="action-buttons">
+    <button class="btn-popup" onclick="openModal('toolsModal')">Tools Info</button>
+    <button class="btn-popup" onclick="openModal('videoModal')">Show Video</button>
+</div>
+
+<!-- Modal 1: Tools Info -->
+<div id="toolsModal" class="modal-overlay">
+    <div class="modal-card">
+        <span class="close-btn" onclick="closeModal('toolsModal')">&times;</span>
+        <div class="modal-header">୨୧ Tools & Components ୨୧</div>
+        <div class="modal-body">
+            <img src="komponen.jpeg" alt="Tools Used">
+            <div class="component-list" style="color: white; margin-top: 15px; line-height: 1.6;">
+            <p><strong>1.Breadboard:</strong> memudahkan bongkar pasang komponen dengan cepat menggunakan kabel jumper.</p>
+            <p><strong>2.Motor DC & kabel negatif-positif:</strong> untuk menggerakkan roda dan menyalurkan arus listrik.</p>
+            <p><strong>3.HC-05:</strong> sebagai jembatan komunikasi nirkabel serial antara mikrokontroler seperti Arduino dengan perangkat lain.</p>
+            <p><strong>4.Motor driver L298N:</strong> mengontrol arah putaran (maju/mundur) dan kecepatan motor DC.</p>
+            <p><strong>5.Kabel jumper male to female:</strong> sebagai konduktor listrik untuk menghubungkan komponen ke breadboard atau arduino.</p>
+            <p><strong>6.Buzzer passive module:</strong> mengubah sinyal listrik menjadi suara (output audio).</p>
+            <p><strong>7.Baterai 18650:</strong> sebagai sumber energi.</p>
+            <p><strong>8.Arduino nano:</strong> membaca sensor (input), memproses data, dan mengendalikan aktuator (output).</p>
+            <p><strong>9.Kabel jumper:</strong> penghubung antara komponen atau breadboard tanpa solder.</p>
+            <p><strong>10.Battery holder:</strong> sebagai wadah baterai dan menyalurkan daya listrik.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 2: Video -->
+<div id="videoModal" class="modal-overlay">
+    <div class="modal-card">
+        <span class="close-btn" onclick="closeModal('videoModal')">&times;</span>
+        <div class="modal-header">୨୧ Mobil ketika dijalankan ୨୧</div>
+        <div class="modal-body">
+            <video controls width="100%">
+                <source src="vidrc.mp4" type="video/mp4">
+                Browser kamu tidak support video.
+            </video>
+        </div>
+    </div>
+</div>
+</div>
+
+      </div>
+      </div>
+    </section>
+    
+    <section id="web" class="web-section">
+      <div class="web-body">
+      <div class="web-container">
+        
+        <div class="web-visual">
+            <div class="web-slider">
+                <img src="webacevel.png" class="web-img active">
+                <img src="webziva.png" class="web-img">
+                <img src="web2.png" class="web-img">
+            </div>
+
+            <div class="web-nav">
+                <button class="web-btn" id="prevWeb" type="button">&#10094;</button>
+                <div class="web-dots">
+                    <span class="w-dot active"></span>
+                    <span class="w-dot"></span>
+                    <span class="w-dot"></span>
+                </div>
+                <button class="web-btn" id="nextWeb" type="button">&#10095;</button>
+            </div>
+        </div>
+
+        <div class="text-content2">
+            <div class="web-text active">
+                <h6>୨୧ Website Project ୨୧</h6>
+                <h4>Acevel</h4>
+                <p>Acevel bertujuan sebagai platform digital tour guide untuk mempermudah eksplorasi di tiga negara anggota ASEAN, yaitu Singapura, Filipina, dan Thailand. Website ini menggunakan fitur navigasi, tombol interaktif, slide gambar, kolom informasi, dan kartu pop-up. Teknologi yang digunakan yaitu HTML untuk struktur, CSS untuk desain, dan JavaScript untuk fitur interaktif.</p>
+                <p>Link Publish:<a href="https://acevel-3.vercel.app/" target="_blank">https://acevel-3.vercel.app/</a></p>
+            </div>
+            <div class="web-text">
+                <h6>୨୧ Website Project ୨୧</h6>
+                <h2>Nusantara</h2>
+                <p>Nusantara bertujuan sebagai platform informasi digital untuk menjelaskan pengertian Nusantara dan memperkenalkan kekayaan budaya Indonesia. Website ini menggunakan fitur navigasi, tombol panah untuk slider, video cinematic, dan suggestion form. Teknologi yang digunakan yaitu HTML untuk struktur, CSS untuk desain, dan JavaScript untuk fitur interaktif.</p>
+                <p>Link Publish:<a href="https://nimble-pika-947a2a.netlify.app/" target="_blank">https://nimble-pika-947a2a.netlify.app/</a></p>
+            </div>
+            <div class="web-text">
+                <h6>୨୧ Website Project ୨୧</h6>
+                <h5>Abidin Tech International</h5>
+                <p>Abidin Tech International bertujuan sebagai platform e-commerce untuk belanja produk elektronik secara daring. Website ini menggunakan fitur navigasi, formulir masuk, tombol beli, notifikasi instant, dan detail pembelian. Teknologi yang digunakan yaitu HTML untuk struktur, CSS untuk desain, dan JavaScript untuk fitur interaktif.</p>
+                <p>Link Publish:<a href="https://abidin-tech-eta.vercel.app/" target="_blank">https://abidin-tech-eta.vercel.app/</a></p>
+            </div>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <script>
+       const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.dot');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+let currentIndex = 0;
+
+function updateSlider(index) {
+    // Ganti slide aktif
+    slides.forEach(slide => slide.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+    
+    slides[index].classList.add('active');
+    dots[index].classList.add('active');
+
+    // LOGIKA PANAH:
+    // Sembunyikan panah kiri jika di slide pertama (0)
+    prevBtn.style.display = (index === 0) ? 'none' : 'block';
+    
+    // Sembunyikan panah kanan jika di slide terakhir (2)
+    nextBtn.style.display = (index === slides.length - 1) ? 'none' : 'block';
+}
+
+nextBtn.addEventListener('click', () => {
+    if (currentIndex < slides.length - 1) {
+        currentIndex++;
+        updateSlider(currentIndex);
+    }
+});
+
+prevBtn.addEventListener('click', () => {
+    if (currentIndex > 0) {
+        currentIndex--;
+        updateSlider(currentIndex);
+    }
+});
+
+// Fungsi klik bulatan
+function currentSlide(index) {
+    currentIndex = index;
+    updateSlider(currentIndex);
+}
+// Code Javascript about me
+document.addEventListener("DOMContentLoaded", function() {
+    const rcImgs = document.querySelectorAll('.img-slide');
+    const rcTexts = document.querySelectorAll('.text-slide');
+    const rcDots = document.querySelectorAll('.m-dot');
+    const prevRC = document.getElementById('prevRC');
+    const nextRC = document.getElementById('nextRC');
+
+    let rcIndex = 0;
+
+    function updateRC(index) {
+        // Hilangkan semua active
+        rcImgs.forEach(img => img.classList.remove('active'));
+        rcTexts.forEach(txt => txt.classList.remove('active'));
+        rcDots.forEach(dot => dot.classList.remove('active'));
+
+        // Tambah active ke yang dipilih
+        if(rcImgs[index]) rcImgs[index].classList.add('active');
+        if(rcTexts[index]) rcTexts[index].classList.add('active');
+        if(rcDots[index]) rcDots[index].classList.add('active');
+
+        // Sembunyikan panah jika di ujung
+        prevRC.style.visibility = (index === 0) ? 'hidden' : 'visible';
+        nextRC.style.visibility = (index === rcImgs.length - 1) ? 'hidden' : 'visible';
+    }
+
+    if(nextRC) {
+        nextRC.onclick = function() {
+            if (rcIndex < rcImgs.length - 1) {
+                rcIndex++;
+                updateRC(rcIndex);
+            }
+        };
+    }
+
+    if(prevRC) {
+        prevRC.onclick = function() {
+            if (rcIndex > 0) {
+                rcIndex--;
+                updateRC(rcIndex);
+            }
+        };
+    }
+
+    // Jalankan pertama kali
+    updateRC(0);
+});
+// code javascript rc car
+function openModal(modalId) {
+    document.getElementById(modalId).style.display = "flex";
+}
+
+function closeModal(modalId) {
+    document.getElementById(modalId).style.display = "none";
+    
+    // Khusus video: stop video pas modal ditutup biar suaranya nggak jalan terus
+    const video = document.querySelector(`#${modalId} video`);
+    if(video) video.pause();
+}
+
+// Tutup modal kalau user klik di luar kotak (di area gelap)
+window.onclick = function(event) {
+    if (event.target.classList.contains('modal-overlay')) {
+        event.target.style.display = "none";
+        const video = event.target.querySelector('video');
+        if(video) video.pause();
+    }
+}
+
+//code javascript website
+document.addEventListener("DOMContentLoaded", function() {
+    const webImgs = document.querySelectorAll('.web-img');
+    const webTexts = document.querySelectorAll('.web-text');
+    const webDots = document.querySelectorAll('.w-dot');
+    const prevWeb = document.getElementById('prevWeb');
+    const nextWeb = document.getElementById('nextWeb');
+
+    let webIndex = 0;
+
+    function updateWeb(index) {
+        // Hilangkan semua class active
+        webImgs.forEach(img => img.classList.remove('active'));
+        webTexts.forEach(txt => txt.classList.remove('active'));
+        webDots.forEach(dot => dot.classList.remove('active'));
+
+        // Tambah active ke elemen yang dipilih
+        webImgs[index].classList.add('active');
+        webTexts[index].classList.add('active');
+        webDots[index].classList.add('active');
+
+        // Sembunyikan panah kalau sudah mentok
+        prevWeb.style.visibility = (index === 0) ? 'hidden' : 'visible';
+        nextWeb.style.visibility = (index === webImgs.length - 1) ? 'hidden' : 'visible';
+    }
+
+    if(nextWeb) {
+        nextWeb.onclick = function() {
+            if (webIndex < webImgs.length - 1) {
+                webIndex++;
+                updateWeb(webIndex);
+            }
+        };
+    }
+
+    if(prevWeb) {
+        prevWeb.onclick = function() {
+            if (webIndex > 0) {
+                webIndex--;
+                updateWeb(webIndex);
+            }
+        };
+    }
+
+    // Jalankan awal
+    updateWeb(0);
+});
+    </script>
+</body>
+<footer>
+    <small>Copyright &copy; 2026 Kelompok 2</small>
+</footer>
+</html>
